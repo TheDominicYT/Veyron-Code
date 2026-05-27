@@ -33,11 +33,14 @@ module.exports = {
     const embed = new EmbedBuilder()
       .setColor(0xed4245)
       .setTitle('🔨 Usuario Baneado')
+      .setThumbnail(target.user.displayAvatarURL({ dynamic: true }))
       .addFields(
-        { name: 'Usuario', value: `${target.user.tag}`, inline: true },
+        { name: 'Usuario', value: `${target.user.tag} (${target.user.id})`, inline: true },
         { name: 'Moderador', value: `${interaction.user.tag}`, inline: true },
+        { name: 'Mensajes eliminados', value: `${days} día(s)`, inline: true },
         { name: 'Razón', value: reason },
       )
+      .setFooter({ text: `Acción ejecutada por ${interaction.user.tag}` })
       .setTimestamp();
 
     await interaction.reply({ embeds: [embed] });
