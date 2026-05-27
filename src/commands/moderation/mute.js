@@ -53,12 +53,14 @@ module.exports = {
     const embed = new EmbedBuilder()
       .setColor(0xfe9a2e)
       .setTitle('🔇 Usuario Silenciado')
+      .setThumbnail(target.user.displayAvatarURL({ dynamic: true }))
       .addFields(
-        { name: 'Usuario', value: `${target.user.tag}`, inline: true },
+        { name: 'Usuario', value: `${target.user.tag} (${target.user.id})`, inline: true },
         { name: 'Moderador', value: `${interaction.user.tag}`, inline: true },
         { name: 'Duración', value: durationLabel, inline: true },
         { name: 'Razón', value: reason },
       )
+      .setFooter({ text: `Acción ejecutada por ${interaction.user.tag}` })
       .setTimestamp();
 
     await interaction.reply({ embeds: [embed] });

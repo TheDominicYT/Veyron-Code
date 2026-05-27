@@ -1,4 +1,4 @@
-const { Events } = require('discord.js');
+const { Events, EmbedBuilder } = require('discord.js');
 
 module.exports = {
   name: Events.InteractionCreate,
@@ -15,14 +15,20 @@ module.exports = {
       await command.execute(interaction);
     } catch (error) {
       console.error(`Error ejecutando ${interaction.commandName}:`, error);
-      const reply = {
-        content: '❌ Hubo un error al ejecutar este comando.',
-        ephemeral: true,
-      };
+
+      const embed = new EmbedBuilder()
+        .setColor(0xed4245)
+        .setTitle('❌ Error')
+        .setDescription('Ocurrió un error inesperado al ejecutar este comando.')
+        .setFooter({ text: 'Si el problema persiste, contacta a un administrador.' })
+        .setTimestamp();
+
+      const reply = { embeds: [embed], ephemeral: true };
+
       if (interaction.replied || interaction.deferred) {
-        await interaction.followUp(reply);
+        await interaction.followUp(reply).catch(() => {});
       } else {
-        await interaction.reply(reply);
+        await interaction.reply(reply).catch(() => {});
       }
     }
   },

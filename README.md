@@ -1,6 +1,6 @@
 # Discord Bot
 
-Bot de Discord con funcionalidades de **moderación**, **bienvenidas** y **música**.
+Bot de Discord con funcionalidades de **moderación**, **bienvenidas**, **música** y **utilidades**.
 
 ## Funcionalidades
 
@@ -10,11 +10,12 @@ Bot de Discord con funcionalidades de **moderación**, **bienvenidas** y **músi
 | `/kick` | Expulsa a un usuario del servidor |
 | `/ban` | Banea a un usuario del servidor |
 | `/mute` | Silencia temporalmente a un usuario |
+| `/unmute` | Quita el silencio a un usuario |
 | `/clear` | Elimina mensajes del canal (1-100) |
 
 ### Bienvenidas
-- Mensaje automático con embed cuando un usuario entra al servidor
-- Mensaje automático cuando un usuario sale del servidor
+- Mensaje automático con embed enriquecido cuando un usuario entra al servidor (incluye fecha de creación de cuenta y servidor)
+- Mensaje automático cuando un usuario sale del servidor (incluye roles que tenía y fecha de ingreso)
 
 ### Música
 | Comando | Descripción |
@@ -22,7 +23,19 @@ Bot de Discord con funcionalidades de **moderación**, **bienvenidas** y **músi
 | `/play` | Reproduce una canción de YouTube (URL o búsqueda) |
 | `/skip` | Salta la canción actual |
 | `/stop` | Detiene la música y desconecta del canal de voz |
+| `/pause` | Pausa la canción actual |
+| `/resume` | Reanuda la canción pausada |
+| `/nowplaying` | Muestra la canción que se está reproduciendo |
 | `/queue` | Muestra la cola de reproducción |
+
+### Utilidades
+| Comando | Descripción |
+|---------|-------------|
+| `/ping` | Muestra la latencia del bot y de la API |
+| `/userinfo` | Muestra información detallada de un usuario |
+| `/serverinfo` | Muestra información del servidor |
+| `/avatar` | Muestra el avatar de un usuario en alta resolución |
+| `/help` | Lista todos los comandos disponibles organizados por categoría |
 
 ## Requisitos
 
@@ -33,8 +46,8 @@ Bot de Discord con funcionalidades de **moderación**, **bienvenidas** y **músi
 
 1. **Clona el repositorio:**
    ```bash
-   git clone https://github.com/TheDominicYT/discord-bot.git
-   cd discord-bot
+   git clone https://github.com/TheDominicYT/Veyron-Code.git
+   cd Veyron-Code
    ```
 
 2. **Instala las dependencias:**
@@ -91,12 +104,22 @@ src/
 │   │   ├── kick.js
 │   │   ├── ban.js
 │   │   ├── mute.js
+│   │   ├── unmute.js
 │   │   └── clear.js
-│   └── music/
-│       ├── play.js
-│       ├── skip.js
-│       ├── stop.js
-│       └── queue.js
+│   ├── music/
+│   │   ├── play.js
+│   │   ├── skip.js
+│   │   ├── stop.js
+│   │   ├── pause.js
+│   │   ├── resume.js
+│   │   ├── nowplaying.js
+│   │   └── queue.js
+│   └── utility/
+│       ├── ping.js
+│       ├── userinfo.js
+│       ├── serverinfo.js
+│       ├── avatar.js
+│       └── help.js
 ├── events/
 │   ├── ready.js
 │   ├── interactionCreate.js

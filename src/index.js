@@ -15,17 +15,18 @@ const client = new Client({
 
 client.commands = new Collection();
 
-function loadCommands(dir) {
+function loadCommands(dir, category) {
   const entries = fs.readdirSync(dir, { withFileTypes: true });
   for (const entry of entries) {
     const fullPath = path.join(dir, entry.name);
     if (entry.isDirectory()) {
-      loadCommands(fullPath);
+      loadCommands(fullPath, entry.name);
     } else if (entry.name.endsWith('.js')) {
       const command = require(fullPath);
       if (command.data && command.execute) {
+        command.category = category || 'general';
         client.commands.set(command.data.name, command);
-        console.log(`[Comando] ${command.data.name} cargado.`);
+        console.log(`[Comando] ${command.data.name} cargado (${command.category}).`);
       }
     }
   }
